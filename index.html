@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа №7 — Формы и валидация</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="pageHeader">
+    <div class="container">
+      <p class="eyebrow">Лабораторная работа №7</p>
+      <h1>Формы и проверка данных</h1>
+      <p>Пример клиентской валидации HTML5 и JavaScript</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="callbackSection">
+      <h2>Форма заказа обратного звонка</h2>
+      <p class="section-note">Заполните поля — мы свяжемся с вами в удобное время.</p>
+      <form id="callbackForm">
+        <div class="form-grid">
+          <label>Имя
+            <input type="text" name="name" placeholder="Например, Иван"
+                   required minlength="2" maxlength="40"
+                   pattern="[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z -]*"
+                   title="Введите имя: минимум 2 буквы, допускаются пробел и дефис.">
+          </label>
+          <label>Телефон
+            <input type="tel" name="phone" placeholder="+7 (999) 123-45-67"
+                   required pattern="^\+?[0-9\s()\-]{10,20}$"
+                   title="Введите номер телефона: от 10 до 20 символов, цифры и знаки +()- .">
+          </label>
+          <label>Электронная почта
+            <input type="email" name="email" placeholder="name@example.com"
+                   required maxlength="80">
+          </label>
+          <label>Удобная дата звонка
+            <input type="date" name="date" required min="2026-12-17">
+          </label>
+          <label>Удобное время
+            <input type="time" name="time" required min="09:00" max="18:00">
+          </label>
+          <label>Тема обращения
+            <select name="topic" required>
+              <option value="">Выберите тему</option>
+              <option value="Консультация">Консультация</option>
+              <option value="Заказ">Вопрос по заказу</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </label>
+        </div>
+        <label>Комментарий
+          <textarea name="comment" rows="3" maxlength="300"
+                    placeholder="Дополнительная информация (необязательно)"></textarea>
+        </label>
+        <label class="check-line">
+          <input type="checkbox" name="consent" required>
+          Согласен(на) на обработку персональных данных
+        </label>
+        <button type="submit">Заказать звонок</button>
+      </form>
+      <div class="result" id="callbackResult" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="feedbackSection">
+      <h2>Форма обратной связи</h2>
+      <p class="section-note">В этой форме проверка выполняется собственным JavaScript, без встроенной проверки браузера.</p>
+      <form id="feedbackForm" novalidate>
+        <div class="form-grid">
+          <label>Ваше имя
+            <input type="text" name="feedbackName" id="feedbackName" placeholder="Не менее 2 символов">
+            <small class="error" data-error-for="feedbackName"></small>
+          </label>
+          <label>Электронная почта
+            <input type="text" name="feedbackEmail" id="feedbackEmail" placeholder="name@example.com">
+            <small class="error" data-error-for="feedbackEmail"></small>
+          </label>
+          <label>Возраст
+            <input type="number" name="age" id="age" placeholder="От 14 до 100">
+            <small class="error" data-error-for="age"></small>
+          </label>
+          <label>Оценка сайта
+            <select name="rating" id="rating">
+              <option value="">Выберите оценку</option>
+              <option value="5">Отлично — 5</option>
+              <option value="4">Хорошо — 4</option>
+              <option value="3">Удовлетворительно — 3</option>
+              <option value="2">Плохо — 2</option>
+              <option value="1">Очень плохо — 1</option>
+            </select>
+            <small class="error" data-error-for="rating"></small>
+          </label>
+        </div>
+        <label>Сообщение
+          <textarea name="message" id="message" rows="4" placeholder="От 10 до 500 символов"></textarea>
+          <small class="error" data-error-for="message"></small>
+        </label>
+        <button type="submit">Отправить отзыв</button>
+      </form>
+      <div class="result" id="feedbackResult" aria-live="polite"></div>
+    </section>
+
+    <section class="panel game-panel">
+      <h2>Игра «Угадай число»</h2>
+      <p>Попробуйте угадать число от 1 до 10. У вас есть 5 попыток.</p>
+      <button type="button" id="startGameButton">Начать игру</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Учебный пример · Лабораторная работа №7</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
